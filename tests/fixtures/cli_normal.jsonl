@@ -1,0 +1,5 @@
+{"type":"testStart","server":{"id":12345,"name":"Rete Ésempio","location":"Roma","country":"Italia"},"isp":"Laboratorio"}
+{"type":"ping","ping":{"latency":9.25,"jitter":0}}
+{"type":"download","download":{"bandwidth":38404104,"progress":1.2,"latency":{"iqm":31.5}}}
+{"type":"upload","upload":{"bandwidth":12500000,"progress":-0.1,"latency":42}}
+{"type":"result","timestamp":"2026-01-02T03:04:05+01:00","ping":{"latency":9.25,"jitter":0},"download":{"bandwidth":120000000,"latency":{"iqm":32}},"upload":{"bandwidth":12500000},"packetLoss":null,"server":{"id":"12345","name":"Rete Ésempio","location":"Roma","country":"Italia"},"isp":"Laboratorio","result":{"url":"https://www.speedtest.net/result/1234567890"},"interface":{"internalIp":"192.0.2.1"}}

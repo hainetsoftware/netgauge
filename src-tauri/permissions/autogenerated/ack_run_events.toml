@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-ack-run-events"
+description = "Enables the ack_run_events command without any pre-configured scope."
+commands.allow = ["ack_run_events"]
+
+[[permission]]
+identifier = "deny-ack-run-events"
+description = "Denies the ack_run_events command without any pre-configured scope."
+commands.deny = ["ack_run_events"]

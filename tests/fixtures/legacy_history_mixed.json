@@ -1,0 +1,43 @@
+[
+  {
+    "timestamp": "2026-01-05T10:00:00+01:00",
+    "download": 250.5,
+    "upload": 50.25,
+    "ping": 12.4,
+    "jitter": 1.2,
+    "loss": 0.0,
+    "server": "Rete — Roma (Italia)",
+    "server_id": 12345,
+    "isp": "Laboratorio",
+    "url": "https://www.speedtest.net/result/9876543210"
+  },
+  {
+    "timestamp": "2026-01-05T10:00:00+01:00",
+    "download": 250.5,
+    "upload": 50.25,
+    "ping": 12.4,
+    "jitter": 1.2,
+    "loss": 0.0,
+    "server": "Rete — Roma (Italia)",
+    "server_id": 12345,
+    "isp": "Laboratorio",
+    "url": "https://www.speedtest.net/result/9876543210"
+  },
+  "not-an-object",
+  {
+    "timestamp": "not-a-timestamp",
+    "download": 100
+  },
+  {
+    "timestamp": "2026-01-06T08:30:00Z",
+    "download": null,
+    "upload": 15.0,
+    "ping": 20.0,
+    "jitter": null,
+    "loss": null,
+    "server": "Legacy Server",
+    "server_id": "67890",
+    "isp": null,
+    "url": "https://evil.example/result/1"
+  }
+]

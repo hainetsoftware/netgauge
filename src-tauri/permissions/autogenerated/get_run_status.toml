@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-get-run-status"
+description = "Enables the get_run_status command without any pre-configured scope."
+commands.allow = ["get_run_status"]
+
+[[permission]]
+identifier = "deny-get-run-status"
+description = "Denies the get_run_status command without any pre-configured scope."
+commands.deny = ["get_run_status"]
