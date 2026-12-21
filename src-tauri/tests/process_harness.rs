@@ -500,8 +500,14 @@ async fn app_state_command_gating_two_binary_replacement_and_probe_reset() {
     let tmp = tempfile::tempdir().unwrap();
 
     // Create two distinct real binaries (different SHA-256 and file sizes).
-    let bin_a = tmp.path().join("speedtest-a");
-    let bin_b = tmp.path().join("speedtest-b");
+    let bin_a = tmp
+        .path()
+        .join("speedtest-a")
+        .with_extension(std::env::consts::EXE_EXTENSION);
+    let bin_b = tmp
+        .path()
+        .join("speedtest-b")
+        .with_extension(std::env::consts::EXE_EXTENSION);
     std::fs::copy(src_exe, &bin_a).unwrap();
     let mut b_bytes = std::fs::read(src_exe).unwrap();
     b_bytes.extend_from_slice(&[0u8; 8]);
@@ -769,8 +775,14 @@ async fn replacement_during_active_run_stops_children_and_blocks_stale_session()
     let src_exe = compiled_fake_cli();
     let tmp = tempfile::tempdir().unwrap();
 
-    let bin_a = tmp.path().join("speedtest-a");
-    let bin_b = tmp.path().join("speedtest-b");
+    let bin_a = tmp
+        .path()
+        .join("speedtest-a")
+        .with_extension(std::env::consts::EXE_EXTENSION);
+    let bin_b = tmp
+        .path()
+        .join("speedtest-b")
+        .with_extension(std::env::consts::EXE_EXTENSION);
     std::fs::copy(src_exe, &bin_a).unwrap();
     let mut b_bytes = std::fs::read(src_exe).unwrap();
     b_bytes.extend_from_slice(&[0u8; 8]);
@@ -994,8 +1006,14 @@ async fn probe_swap_and_implicit_mismatch_require_fresh_consent_before_reprobe()
     let src_exe = compiled_fake_cli();
     let tmp = tempfile::tempdir().unwrap();
 
-    let approved = tmp.path().join("speedtest");
-    let replacement = tmp.path().join("replacement");
+    let approved = tmp
+        .path()
+        .join("speedtest")
+        .with_extension(std::env::consts::EXE_EXTENSION);
+    let replacement = tmp
+        .path()
+        .join("replacement")
+        .with_extension(std::env::consts::EXE_EXTENSION);
     std::fs::copy(src_exe, &approved).unwrap();
     let mut rep_bytes = std::fs::read(src_exe).unwrap();
     rep_bytes.push(0);
@@ -1054,6 +1072,9 @@ async fn probe_swap_and_implicit_mismatch_require_fresh_consent_before_reprobe()
         tokio::time::sleep(Duration::from_millis(10)).await;
     }
     assert!(entered.exists(), "probe fixture did not start in time");
+    // Windows cannot overwrite a running image. Move it aside before the swap.
+    #[cfg(windows)]
+    std::fs::rename(&approved, tmp.path().join("running.exe")).unwrap();
     std::fs::rename(&replacement, &approved).unwrap();
     std::fs::write(&release, b"1").unwrap();
 
