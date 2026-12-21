@@ -1186,7 +1186,7 @@ fn main() {
                     process::exit(1);
                 }
             };
-            if actual != expected {
+            if actual.replace("\r\n", "\n") != expected {
                 eprintln!(
                     "TypeScript wire definitions in {} are out of date. Run `npm run types:generate`.",
                     path.display()

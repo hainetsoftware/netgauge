@@ -18,3 +18,5 @@ src-tauri/target/
 *.db-*
 speedtest
 speedtest.exe
+/ookla-speedtest-*/
+/src-tauri/gen/schemas/windows-schema.json
