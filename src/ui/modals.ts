@@ -126,6 +126,7 @@ export function renderSetupModal(ctx: ModalContext): HTMLDivElement {
     allowClose,
     ctx.onClose
   );
+  body.classList.add("setup-body");
 
   const statusMsg = el("div", {
     attrs: { "aria-live": "polite" },

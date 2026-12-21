@@ -37,7 +37,7 @@ class NetGaugeApp {
   private readonly runCtrl = new RunController(browserClock);
   private readonly picker: PickerController;
 
-  private appVersion = "0.1.0";
+  private appVersion = "0.2.0";
   private setup: SetupState | null = null;
   private persistedSettings: Settings = {
     plainUi: false,
