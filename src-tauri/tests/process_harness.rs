@@ -118,6 +118,60 @@ fn is_pid_alive(pid: i32) -> bool {
 }
 
 #[tokio::test]
+#[ignore = "requires explicit consent and a real Ookla CLI, consumes network bandwidth"]
+async fn live_ookla_smoke() {
+    let _guard = env_lock().lock().await;
+    assert_eq!(
+        std::env::var("NETGAUGE_ACCEPT_OOKLA_TERMS").as_deref(),
+        Ok("yes")
+    );
+    let path = PathBuf::from(std::env::var_os("NETGAUGE_LIVE_CLI").expect("absolute CLI path"));
+    let exe = validate_cli_executable(&path).unwrap().canonical_path;
+    let tmp = tempfile::tempdir().unwrap();
+    let paths = AppPaths::from_root(tmp.path().to_path_buf());
+    let storage = Storage::open(&paths).unwrap();
+    let sup = Supervisor::new(paths.cache_dir.clone(), storage.clone());
+    let (_tx, rx) = watch::channel(false);
+    let version = sup.probe_cli(&exe, rx.clone()).await.unwrap();
+    let servers = sup.list_nearby(&exe, rx).await.unwrap();
+    println!("CLI {version}, {} nearby servers", servers.len());
+    assert!(!servers.is_empty());
+    let session = sup.open_session(None).await.unwrap();
+    let sink = RecordingSink::new();
+    sup.start_run(
+        session,
+        "live-smoke".into(),
+        ServerChoice::Automatic,
+        exe,
+        sink.clone(),
+    )
+    .await
+    .unwrap();
+    let events = wait_for_terminal(&sink, Duration::from_secs(180)).await;
+    sup.shutdown().await;
+    match &events.last().unwrap().event {
+        RunEventPayload::Terminal {
+            outcome: Terminal::Succeeded { result, history },
+        } => {
+            assert_eq!(*history, HistoryCommitStatus::Saved);
+            println!(
+                "Down {:.2} Mbps, up {:.2} Mbps, idle {:.2} ms",
+                result.download_mbps, result.upload_mbps, result.idle_latency_ms
+            );
+        }
+        RunEventPayload::Terminal {
+            outcome: Terminal::Failed { error },
+        } => panic!("{error:?}"),
+        _ => panic!("missing successful terminal event"),
+    }
+    let rows = storage
+        .list_history(HistorySortField::Date, SortDirection::Desc)
+        .await
+        .unwrap();
+    assert_eq!(rows.len(), 1);
+}
+
+#[tokio::test]
 async fn process_harness_probe_nearby_and_argv_verification() {
     let _guard = env_lock().lock().await;
     let exe = compiled_fake_cli();
